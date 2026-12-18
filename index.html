@@ -448,6 +448,10 @@
                 <input id="bbPhone" name="phone" type="tel" placeholder="(561) 555-0199" required />
               </div>
               <div class="field field-full">
+                <label for="bbEmail">Email Address</label>
+                <input id="bbEmail" name="email" type="email" placeholder="you@email.com" autocomplete="email" required />
+              </div>
+              <div class="field field-full">
                 <label for="bbAreas">Target Florida Counties / Cities</label>
                 <input id="bbAreas" name="areas" type="text" placeholder="e.g., Palm Beach County, Broward, St. Lucie County" />
               </div>
@@ -576,6 +580,7 @@
           e.preventDefault();
           var name = document.getElementById('bbName').value.trim();
           var phone = document.getElementById('bbPhone').value.trim();
+          var email = document.getElementById('bbEmail').value.trim();
           var areas = document.getElementById('bbAreas').value.trim();
           var other = document.getElementById('bbOther').value.trim();
           var checked = Array.prototype.slice.call(form.querySelectorAll('input[name="price"]:checked')).map(function (el) { return el.value; });
@@ -583,6 +588,7 @@
             'Florida Cash Buyer Buy Box',
             'Name: ' + name,
             'Phone: ' + phone,
+            'Email: ' + email,
             'Target Areas: ' + (areas || 'Not specified'),
             'Price Ranges: ' + (checked.length ? checked.join(', ') : 'Not specified'),
             'Other Criteria: ' + (other || 'None')
