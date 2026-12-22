@@ -141,15 +141,46 @@
         </div>
 
         <div class="filter-bar" role="group" aria-label="Filter deals">
-          <button class="filter-btn active" data-filter="all" type="button">All Deals (8)</button>
+          <button class="filter-btn active" data-filter="all" type="button">All Deals (9)</button>
           <button class="filter-btn" data-filter="palm-beach" type="button">Palm Beach County (7)</button>
+          <button class="filter-btn" data-filter="broward" type="button">Broward County (1)</button>
           <button class="filter-btn" data-filter="st-lucie" type="button">St. Lucie County (1)</button>
           <button class="filter-btn" data-filter="under-250" type="button">Under $250K (3)</button>
-          <button class="filter-btn" data-filter="250-350" type="button">$250K&ndash;$350K (4)</button>
+          <button class="filter-btn" data-filter="250-350" type="button">$250K&ndash;$350K (5)</button>
           <button class="filter-btn" data-filter="over-350" type="button">$350K+ (1)</button>
         </div>
 
         <div class="deals-grid" id="dealsGrid">
+
+          <!-- NEW: 451 SW 30th Ave, Fort Lauderdale -->
+          <article class="deal-card" data-county="broward" data-price="315000">
+            <div class="deal-media">
+              <img src="images/451-sw-30th-ave-ft-lauderdale.jpg" alt="Exterior of 451 SW 30th Ave, Fort Lauderdale, FL 33312" loading="lazy" />
+              <span class="deal-county">Broward County</span>
+              <span class="deal-price-pill">$315,000</span>
+            </div>
+            <div class="deal-body">
+              <h3 class="deal-title">451 SW 30th Ave, Fort Lauderdale, FL 33312</h3>
+              <p class="deal-city">Fort Lauderdale, FL 33312 &middot; Melrose Manor</p>
+              <div class="deal-specs">
+                <span class="spec-tag">3 Beds</span>
+                <span class="spec-tag">2 Baths</span>
+                <span class="spec-tag">1,347 Sq Ft</span>
+                <span class="spec-tag">7,000 Sq Ft Lot</span>
+                <span class="spec-tag">Built 1958 &middot; CBS</span>
+              </div>
+              <ul class="deal-notes">
+                <li>Concrete block (CBS) home with carport &middot; No HOA</li>
+                <li>Full rehab needed</li>
+                <li>Vacant at closing</li>
+              </ul>
+              <div class="deal-terms">Cash or hard money only</div>
+              <div class="deal-actions">
+                <a class="btn btn-primary btn-sm" href="tel:5617025541">Call / Text 561-702-5541</a>
+                <a class="btn btn-outline-dark btn-sm" href="mailto:richard@oasispropertyinvestments.com?subject=Inquiry%3A%20451%20SW%2030th%20Ave%2C%20Fort%20Lauderdale">Email Rich</a>
+              </div>
+            </div>
+          </article>
 
           <!-- 1: 238 SW Cherryhill Rd -->
           <article class="deal-card" data-county="st-lucie" data-price="229000">
@@ -580,6 +611,7 @@
             var price = Number(card.getAttribute('data-price'));
             var show = true;
             if (f === 'palm-beach') show = county === 'palm-beach';
+            else if (f === 'broward') show = county === 'broward';
             else if (f === 'st-lucie') show = county === 'st-lucie';
             else if (f === 'under-250') show = price < 250000;
             else if (f === '250-350') show = price >= 250000 && price <= 350000;
